@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { motion, useAnimation, AnimatePresence } from "framer-motion";
 import HoverButton from "../components/HoverButton";
+import Footer from "../components/Footer";
 export default function AboutPage() {
     const [isOpen, setIsOpen] = useState(false);
     const ringControls = useAnimation();
@@ -207,6 +208,53 @@ export default function AboutPage() {
                     </div>
                 </div>
             </div>
+            <div className="relative z-30 bg-[#101010] min-h-screen flex flex-col items-center justify-center">
+                <div className="flex flex-col items-center justify-center text-white px-6">
+                {/* Heading */}
+                <h2
+                    className="
+                        text-[15px] leading-[24px] font-medium tracking-[0.2em] text-white
+                        mb-[100px] text-center
+                    "
+                >
+                    ABOUT ACETECHNOID
+                </h2>
+
+                {/* Info Section */}
+                <div className="flex flex-col md:flex-row justify-center gap-10 md:gap-20 text-center">
+                    {/* Member */}
+                    <div className="flex flex-col items-center space-y-2">
+                        <p className="text-[12px] leading-[16px] tracking-[0.2em] pl-[6px] text-[#707070] font-normal">
+                            MEMBER
+                        </p>
+                        <p className="text-[50px] leading-[82px] tracking-[0em] font-normal">
+                            04
+                        </p>
+                    </div>
+
+                    {/* Offices */}
+                    <div className="flex flex-col items-center space-y-2">
+                        <p className="text-[12px] leading-[16px] tracking-[0.2em] pl-[6px] text-[#707070] font-normal">
+                            OFFICES
+                        </p>
+                        <p className="text-[50px] leading-[82px] tracking-[0em] font-normal">01</p>
+                        <p className="text-[13px] md:text-[15px] tracking-[0.14em] text-gray-400">
+                            MEERUT
+                        </p>
+                    </div>
+
+                    {/* Year Founded */}
+                    <div className="flex flex-col items-center space-y-2">
+                        <p className="text-[12px] leading-[16px] tracking-[0.2em] pl-[6px] text-[#707070] font-normal">
+                            YEAR FOUNDED
+                        </p>
+                        <p className="text-[50px] leading-[82px] tracking-[0em] font-normal">2011</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+            <Footer/>
+
         </div>
     );
 }

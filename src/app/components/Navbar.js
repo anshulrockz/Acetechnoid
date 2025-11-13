@@ -40,6 +40,7 @@ const Navbar = () => {
                         {navItems.map((item) => (
                             <Link
                                 key={item.name}
+                                prefetch={true} 
                                 href={item.href}
                                 className="text-gray-100 font-medium group"
                             >

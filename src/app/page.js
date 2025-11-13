@@ -27,6 +27,32 @@ export default function Home() {
   const [contentVisible, setContentVisible] = useState(true);
   const [nextIndex, setNextIndex] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const leftPanelVariants = {
+    hidden: { x: "-100%" },
+    visible: {
+      x: 0,
+      transition: { duration: 0.6, ease: "easeInOut" }
+    },
+    exit: { opacity: 0, transition: { duration: 0.4, ease: "easeInOut" } }
+  };
+
+  // Right panel grows from 0 width while sliding in
+  const rightPanelVariants = {
+    hidden: { scaleX: 0, transformOrigin: "left" },
+    visible: {
+      scaleX: 1,
+      transformOrigin: "left",
+      transition: { duration: 0.6, ease: "easeInOut" }
+    },
+    exit: { opacity: 0, transition: { duration: 0.4, ease: "easeInOut" } }
+  };
+
+  // Content animation
+  const contentVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut", delay: 0.6 } },
+    exit: { opacity: 0, y: 20, transition: { duration: 0.3 } } // fade and slide down
+  };
 
   const { scrollY } = useScroll();
 
@@ -191,7 +217,7 @@ export default function Home() {
     <div className="relative">
       {/* HERO */}
       <div className="fixed  inset-0 z-30 pointer-events-auto">
-        <Navbar/>
+        <Navbar />
         <video className="absolute top-0 left-0 w-full h-full object-cover" src="/video/home.mp4" autoPlay muted loop playsInline />
         <div className="absolute inset-0 bg-black/30" />
         <div className="relative z-10 flex justify-center items-center h-full">
@@ -489,30 +515,104 @@ export default function Home() {
         {sidebarOpen && (
           <motion.div
             key="sidebar"
-            className="fixed inset-0 z-[200]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[200] flex flex-col md:flex-row"
+            initial="hidden"
+            animate="visible"
+            exit="exit"
           >
+            {/* Left Panel */}
             <motion.div
-              className="absolute inset-0 bg-[#0e0e0e] text-white"
-              initial={{ x: "100%" }}
-              animate={{ x: "0%" }}
-              exit={{ x: "100%" }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
+              className="w-5/14 bg-white text-black flex flex-col items-center p-8 md:p-12"
+              variants={leftPanelVariants}
             >
-              <button
+              <motion.div variants={contentVariants} className="relative h-auto w-80 mb-12">
+                <img src="/images/slidingbar_logo.png" alt="Logo" />
+              </motion.div>
+
+              <motion.nav
+                variants={contentVariants}
+                className="flex flex-col gap-6 text-lg md:text-xl font-medium"
+              >
+                {["Work", "Services", "Vision", "Careers", "About", "Contact"].map((item) => (
+                  <Link
+                    key={item}
+                    prefetch={true}
+                    href={item}
+                    className="relative inline-block text-[38px] leading-[42px] font-extralight  text-[#222] transition-colors group"
+                  >
+                    {/* Split text animation */}
+                    <span className="relative inline-block">
+                      {item.split("").map((char, index) => (
+                        <span
+                          key={`${item}-${index}`}
+                          className="inline-block transition-transform duration-800 flip-text"
+                          style={{ transitionDelay: `${index * 20}ms` }}
+                        >
+                          {char === " " ? "\u00A0" : char}
+                        </span>
+                      ))}
+
+                      {/* Always-visible underline (matches text width) */}
+                      <span className="absolute left-0 -bottom-[2px] w-full h-[0.5px] bg-neutral-800" />
+                    </span>
+                  </Link>
+                ))}
+
+
+              </motion.nav>
+            </motion.div>
+
+            {/* Right Panel */}
+            <motion.div
+              className="relative w-9/14 bg-[#333333] text-white flex flex-col justify-between p-8 md:p-12"
+              variants={rightPanelVariants}
+            >
+              {/* Close Button */}
+              <motion.button
                 type="button"
                 aria-label="Close sidebar"
                 onClick={() => setSidebarOpen(false)}
                 className="absolute top-6 right-6 w-10 h-10 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 flex items-center justify-center text-2xl leading-none"
+                variants={contentVariants}
               >
                 ×
-              </button>
+              </motion.button>
+
+              {/* Content */}
+              <motion.div className="mt-16 md:mt-24 space-y-8" variants={contentVariants}>
+                <p className="text-[14px]  mb-[27px] tracking-[0.2em]">LATEST NEWS</p>
+
+
+                <div>
+                  <h3 className="text-xl font-medium mb-4">Follow Us</h3>
+                  <div className="flex gap-4">
+                    <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                      <i className="fab fa-facebook-f"></i>
+                    </button>
+                    <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                      <i className="fab fa-twitter"></i>
+                    </button>
+                    <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                      <i className="fab fa-instagram"></i>
+                    </button>
+                    <button className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                      <i className="fab fa-linkedin-in"></i>
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="text-right text-sm md:text-base opacity-70"
+                variants={contentVariants}
+              >
+                English
+              </motion.div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
+
 
       {/* Scroll-to-top arrow */}
       {showArrow && (
